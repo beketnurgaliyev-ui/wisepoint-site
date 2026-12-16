@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="132" viewBox="0 0 620 132" role="img" aria-labelledby="title desc">
+  <title id="title">Wisepoint Kazakhstan</title>
+  <desc id="desc">Светлая версия логотипа Wisepoint Kazakhstan</desc>
+  <g fill="none" fill-rule="evenodd">
+    <path d="M10 24 28 82 49 40 70 82 92 24" stroke="#FFFFFF" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/>
+    <circle cx="92" cy="24" r="8" fill="#62DFBD"/>
+    <text x="122" y="73" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="50" font-weight="750" letter-spacing="4">WISEPOINT</text>
+    <text x="126" y="108" fill="#96AAAB" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" letter-spacing="9">KAZAKHSTAN</text>
+  </g>
+</svg>

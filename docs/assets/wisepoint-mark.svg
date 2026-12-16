@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Wisepoint</title>
+  <rect width="128" height="128" rx="10" fill="#0A2427"/>
+  <path d="M20 31 38 91 61 47 83 91 107 31" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/>
+  <circle cx="107" cy="31" r="9" fill="#62DFBD"/>
+</svg>

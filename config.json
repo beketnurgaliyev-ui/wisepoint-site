@@ -1,0 +1,267 @@
+{
+  "site_url": "https://wisepoint.kz",
+  "brand": "Wisepoint Advisory",
+  "legal_name": "ТОО «Wisepoint Advisory»",
+  "founding_year": "2024",
+  "phone_display": "+7 777 811 8556",
+  "phone_e164": "+77778118556",
+  "email": "info@wisepoint.kz",
+  "address_street": "ул. Кенесары хана, 83/6, офис 7",
+  "address_city": "Алматы",
+  "address_country": "KZ",
+  "address_display": "Алматы, Кенесары хана 83/6, офис 7",
+  "maps_url": "https://maps.google.com/?q=Алматы,+Кенесары+хана+83/6,+офис+7",
+  "same_as": [
+    "https://www.linkedin.com/company/wisepoint-advisory/",
+    "https://www.instagram.com/wisepoint.kz/"
+  ],
+  "og_image": "/assets/og-wisepoint.png",
+  "analytics": {
+    "ga4_id": "",
+    "metrika_id": "",
+    "google_site_verification": "",
+    "yandex_verification": "",
+    "bing_verification": ""
+  },
+  "nav": {
+    "ru": [
+      [
+        "Услуги",
+        "/uslugi/"
+      ],
+      [
+        "Отрасли",
+        "/otrasli/"
+      ],
+      [
+        "EBRD",
+        "/ebrd/"
+      ],
+      [
+        "Кейс",
+        "/#case"
+      ],
+      [
+        "Блог",
+        "/blog/"
+      ],
+      [
+        "О компании",
+        "/o-kompanii/"
+      ],
+      [
+        "Контакты",
+        "/kontakty/"
+      ]
+    ],
+    "kk": [
+      [
+        "Қызметтер",
+        "/kk/#services"
+      ],
+      [
+        "Қалай жұмыс істейміз",
+        "/kk/#approach"
+      ],
+      [
+        "Кейс",
+        "/kk/#case"
+      ],
+      [
+        "Компания туралы",
+        "/kk/#about"
+      ],
+      [
+        "Серіктестерге",
+        "/kk/#community"
+      ]
+    ],
+    "en": [
+      [
+        "Services",
+        "/en/#services"
+      ],
+      [
+        "How we work",
+        "/en/#approach"
+      ],
+      [
+        "Case study",
+        "/en/#case"
+      ],
+      [
+        "About",
+        "/en/#about"
+      ],
+      [
+        "Local support",
+        "/en/#community"
+      ]
+    ],
+    "zh": [
+      [
+        "服务",
+        "/zh/#services"
+      ],
+      [
+        "工作方式",
+        "/zh/#approach"
+      ],
+      [
+        "项目案例",
+        "/zh/#case"
+      ],
+      [
+        "关于我们",
+        "/zh/#about"
+      ],
+      [
+        "本地支持",
+        "/zh/#community"
+      ]
+    ]
+  },
+  "footer_services": {
+    "ru": [
+      [
+        "Финансовый директор на аутсорсе",
+        "/uslugi/finansovyj-direktor-na-autsorse/"
+      ],
+      [
+        "Управленческий учет",
+        "/uslugi/upravlencheskij-uchet/"
+      ],
+      [
+        "Финансовая диагностика",
+        "/uslugi/finansovaya-diagnostika/"
+      ],
+      [
+        "Бюджетирование",
+        "/uslugi/byudzhetirovanie/"
+      ],
+      [
+        "Финансовая модель и оценка",
+        "/uslugi/finansovoe-modelirovanie-i-ocenka/"
+      ]
+    ],
+    "kk": [
+      [
+        "Қызметтер",
+        "/kk/#services"
+      ],
+      [
+        "Қалай жұмыс істейміз",
+        "/kk/#approach"
+      ],
+      [
+        "Кейс",
+        "/kk/#case"
+      ]
+    ],
+    "en": [
+      [
+        "Services",
+        "/en/#services"
+      ],
+      [
+        "How we work",
+        "/en/#approach"
+      ],
+      [
+        "Case study",
+        "/en/#case"
+      ]
+    ],
+    "zh": [
+      [
+        "服务",
+        "/zh/#services"
+      ],
+      [
+        "工作方式",
+        "/zh/#approach"
+      ],
+      [
+        "项目案例",
+        "/zh/#case"
+      ]
+    ]
+  },
+  "footer_company": {
+    "ru": [
+      [
+        "О компании",
+        "/o-kompanii/"
+      ],
+      [
+        "Отрасли",
+        "/otrasli/"
+      ],
+      [
+        "Блог",
+        "/blog/"
+      ],
+      [
+        "Софинансирование EBRD",
+        "/ebrd/"
+      ],
+      [
+        "Партнерам",
+        "/#community"
+      ],
+      [
+        "Контакты",
+        "/kontakty/"
+      ]
+    ],
+    "kk": [
+      [
+        "Компания туралы",
+        "/kk/#about"
+      ],
+      [
+        "Серіктестерге",
+        "/kk/#community"
+      ],
+      [
+        "Байланыс",
+        "/kk/#contact"
+      ]
+    ],
+    "en": [
+      [
+        "About",
+        "/en/#about"
+      ],
+      [
+        "Local support",
+        "/en/#community"
+      ],
+      [
+        "Contact",
+        "/en/#contact"
+      ]
+    ],
+    "zh": [
+      [
+        "关于我们",
+        "/zh/#about"
+      ],
+      [
+        "本地支持",
+        "/zh/#community"
+      ],
+      [
+        "联系我们",
+        "/zh/#contact"
+      ]
+    ]
+  },
+  "lang_home": {
+    "ru": "/",
+    "kk": "/kk/",
+    "en": "/en/",
+    "zh": "/zh/"
+  },
+  "default_updated": "2026-12-16"
+}
