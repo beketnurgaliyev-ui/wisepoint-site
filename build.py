@@ -332,6 +332,12 @@ def jsonld(page):
 
 # ---------- Общие части ----------
 
+def asset_version(name):
+    """Короткий отпечаток файла: после обновления браузеры не берут старую копию из кеша."""
+    import hashlib
+    return hashlib.sha1((SRC / "static" / name).read_bytes()).hexdigest()[:8]
+
+
 def analytics_ids():
     """Идентификаторы счетчиков для app.js; пусто, если аналитика выключена."""
     a = CFG.get("analytics", {})
@@ -399,7 +405,7 @@ def head(page):
         css = (SRC / "static" / "styles.css").read_text("utf-8")
         parts.append(f"<style>{css}</style>")
     else:
-        parts.append(f'<link rel="stylesheet" href="{url("/styles.css")}">')
+        parts.append(f'<link rel="stylesheet" href="{url("/styles.css")}?v={asset_version("styles.css")}">')
     parts.append("<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>")
     parts.append(jsonld(page))
     ids = analytics_ids()
@@ -495,7 +501,7 @@ def footer(page):
     if INLINE:
         script = "<script>" + (SRC / "static" / "app.js").read_text("utf-8") + "</script>"
     else:
-        script = f'<script src="{url("/app.js")}"></script>'
+        script = f'<script src="{url("/app.js")}?v={asset_version("app.js")}"></script>'
     privacy_url = url(PRIVACY_PATH)
     legal_links = ""
     banner = ""
