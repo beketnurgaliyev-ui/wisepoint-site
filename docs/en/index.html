@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="/styles.css">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://wisepoint.kz/#organization", "name": "Wisepoint Advisory", "legalName": "ТОО «Wisepoint Advisory»", "url": "https://wisepoint.kz/", "logo": "https://wisepoint.kz/assets/wisepoint-mark.svg", "image": "https://wisepoint.kz/assets/og-wisepoint.png", "description": "Almaty-based advisory firm: management reporting, budgeting, financial modelling and outsourced CFO services for growing and international companies in Kazakhstan.", "foundingDate": "2024", "telephone": "+77778118556", "email": "info@wisepoint.kz", "priceRange": "от 450 000 ₸", "address": {"@type": "PostalAddress", "streetAddress": "ул. Кенесары хана, 83/6, офис 7", "addressLocality": "Алматы", "addressCountry": "KZ"}, "areaServed": {"@type": "Country", "name": "Казахстан"}, "founder": {"@id": "https://wisepoint.kz/o-kompanii/#beket-nurgaliyev"}, "sameAs": ["https://www.linkedin.com/company/wisepoint-advisory/", "https://www.instagram.com/wisepoint.kz/"]}, {"@type": "WebSite", "@id": "https://wisepoint.kz/#website", "url": "https://wisepoint.kz/", "name": "Wisepoint Advisory", "inLanguage": "en", "publisher": {"@id": "https://wisepoint.kz/#organization"}}, {"@type": "Person", "@id": "https://wisepoint.kz/o-kompanii/#beket-nurgaliyev", "name": "Бекет Нургалиев", "alternateName": "Beket Nurgaliyev", "jobTitle": "Управляющий партнер", "worksFor": {"@id": "https://wisepoint.kz/#organization"}, "image": "https://wisepoint.kz/assets/beket-nurgaliyev.jpg", "url": "https://wisepoint.kz/o-kompanii/", "knowsAbout": ["Корпоративные финансы", "Управленческий учет", "FP&A", "Бюджетирование", "Финансовое моделирование", "Due diligence", "1С и BI"]}, {"@type": "WebPage", "@id": "https://wisepoint.kz/en/#webpage", "url": "https://wisepoint.kz/en/", "name": "Management Reporting & Finance Support in Kazakhstan — Wisepoint Advisory", "description": "Wisepoint Advisory, Almaty: English-language management reporting, financial controlling, FP&A, cash management and financial due diligence for international and foreign-owned businesses in Kazakhstan.", "inLanguage": "en", "isPartOf": {"@id": "https://wisepoint.kz/#website"}, "about": {"@id": "https://wisepoint.kz/#organization"}, "dateModified": "2026-12-16"}]}</script>
+<script>window.WP_ANALYTICS={"gtag": "GTM-WH84WNQ9", "metrika": 115282553};</script>
 </head>
 <body class="lang-en">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -307,7 +308,7 @@
       </div>
       <div class="footer-links"><b>Services</b><a href="/en/#services">Services</a><a href="/en/#approach">How we work</a><a href="/en/#case">Case study</a></div>
       <div class="footer-links"><b>Company</b><a href="/en/#about">About</a><a href="/en/#community">Local support</a><a href="/en/#contact">Contact</a><a href="https://www.instagram.com/wisepoint.kz/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/wisepoint-advisory/" target="_blank" rel="noopener">LinkedIn</a></div>
-      <div class="footer-meta"><a href="tel:+77778118556">+7 777 811 8556</a><a href="mailto:info@wisepoint.kz">info@wisepoint.kz</a><span>83/6 Kenesary Khan St., Office 7, Almaty, Kazakhstan</span><span>© <span id="year"></span> Wisepoint Advisory LLP</span></div>
+      <div class="footer-meta"><a href="tel:+77778118556">+7 777 811 8556</a><a href="mailto:info@wisepoint.kz">info@wisepoint.kz</a><span>83/6 Kenesary Khan St., Office 7, Almaty, Kazakhstan</span><span>© <span id="year"></span> Wisepoint Advisory LLP</span><a href="/politika-konfidencialnosti/">Privacy policy</a><button class="link-button" type="button" data-consent-open>Cookie settings</button></div>
     </div>
   </footer>
 
@@ -322,11 +323,20 @@
       <label>Company<span>*</span><input id="client-company" name="company" type="text" autocomplete="organization" required></label>
       <label>Phone number<span>*</span><input id="client-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 ___ ___ __ __" required></label>
       <label>Briefly describe your requirements<textarea id="client-message" name="message" rows="3"></textarea></label>
-      <label class="consent"><input type="checkbox" required><span>I agree to the processing of the provided personal data for the purpose of responding to this enquiry.</span></label>
+      <label class="consent"><input type="checkbox" required><span>I agree to the processing of the provided personal data for the purpose of responding to this enquiry. <a href="/politika-konfidencialnosti/" target="_blank" rel="noopener">Privacy policy</a></span></label>
       <button class="button button-primary" type="submit">Send enquiry via WhatsApp</button>
       <a class="form-email" href="mailto:info@wisepoint.kz">or email info@wisepoint.kz</a>
     </form>
   </dialog>
+
+  <div class="consent-banner" id="consent-banner" role="region" aria-label="Visit statistics" hidden>
+    <p>This site uses Yandex Metrica and Google Analytics so we can understand how visitors use it. These services set cookies and receive technical data about your visit: IP address, device and browser details, pages viewed. The data is transferred to Russia (Yandex LLC) and the United States (Google LLC). You can turn the statistics off. <a href="/politika-konfidencialnosti/">Details in the Privacy policy (in Russian)</a>.</p>
+    <div class="consent-actions">
+      <button class="button button-primary" type="button" data-consent="ack">OK</button>
+      <button class="button button-ghost" type="button" data-consent="denied">Turn off statistics</button>
+      <button class="button button-ghost" type="button" data-consent="granted" hidden>Turn statistics on</button>
+    </div>
+  </div>
 
   <script src="/app.js"></script>
 </body>
