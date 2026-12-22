@@ -28,6 +28,87 @@
     });
   }
 
+  /* --- Аналитика: счетчики загружаются только после согласия посетителя --- */
+  var analytics = window.WP_ANALYTICS || null;
+  var CONSENT_KEY = "wp_analytics_consent";
+  var analyticsLoaded = false;
+  var banner = document.getElementById("consent-banner");
+
+  function readConsent() {
+    try { return window.localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
+  }
+  function saveConsent(value) {
+    try { window.localStorage.setItem(CONSENT_KEY, value); } catch (e) { /* хранилище недоступно */ }
+  }
+
+  function loadAnalytics() {
+    if (analyticsLoaded || !analytics) return;
+    analyticsLoaded = true;
+    if (analytics.gtag) {
+      /* Тег Google — код из интерфейса Google Analytics */
+      var tag = document.createElement("script");
+      tag.async = true;
+      tag.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(analytics.gtag);
+      document.head.appendChild(tag);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+    }
+    if (analytics.metrika) {
+      /* Яндекс Метрика — код из интерфейса Метрики, Вебвизор выключен */
+      var id = analytics.metrika;
+      window.WP_METRIKA_ID = id;
+      (function (m, e, t, r, i, k, a) {
+        m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+        m[i].l = 1 * new Date();
+        for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+        k = e.createElement(t); a = e.getElementsByTagName(t)[0]; k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
+      })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=" + id, "ym");
+      window.ym(id, "init", { ssr: true, clickmap: true, ecommerce: "dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+    }
+  }
+
+  function clearAnalyticsCookies() {
+    var host = window.location.hostname;
+    var domains = ["", "; domain=" + host, "; domain=." + host.replace(/^www\./, "")];
+    document.cookie.split(";").forEach(function (pair) {
+      var name = pair.split("=")[0].trim();
+      if (!/^(_ga|_gid|_gat|_gcl|_ym|yandexuid|ymex|yabs-sid)/.test(name)) return;
+      domains.forEach(function (domain) {
+        document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + domain;
+      });
+    });
+  }
+
+  if (analytics && banner) {
+    var consent = readConsent();
+    if (consent === "granted") loadAnalytics();
+    else if (consent !== "denied") banner.hidden = false;
+
+    banner.querySelectorAll("[data-consent]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var choice = button.getAttribute("data-consent");
+        var wasLoaded = analyticsLoaded;
+        saveConsent(choice);
+        banner.hidden = true;
+        if (choice === "granted") {
+          loadAnalytics();
+        } else {
+          clearAnalyticsCookies();
+          /* счетчики уже работали на этой странице — перезагрузка их выключит */
+          if (wasLoaded) window.location.reload();
+        }
+      });
+    });
+    document.querySelectorAll("[data-consent-open]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        banner.hidden = false;
+        var first = banner.querySelector("[data-consent]");
+        if (first) first.focus();
+      });
+    });
+  }
+
   /* --- Цели аналитики: срабатывают, только если счетчики подключены --- */
   function track(goal, params) {
     try {

@@ -17,8 +17,10 @@
   ],
   "og_image": "/assets/og-wisepoint.png",
   "analytics": {
-    "ga4_id": "",
-    "metrika_id": "",
+    "enabled": true,
+    "ga4_id": "G-9SMPNKGRBH",
+    "google_tag_id": "GTM-WH84WNQ9",
+    "metrika_id": "115282553",
     "google_site_verification": "0EIS7vzSbyJ1-ZVODrZ84mOf-b_lzWSQv3lW-sQNR3c",
     "yandex_verification": "659d46ef096e2b09",
     "bing_verification": "90CD4853494BD4B03812449899CC80CE"

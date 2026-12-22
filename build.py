@@ -64,10 +64,24 @@ STR = {
         "related_h2": "Связанные страницы",
         "home_crumb": "Главная",
         "aside_btn": "Оставить заявку",
+        "privacy_link": "Политика конфиденциальности",
+        "cookie_settings": "Настройки cookie",
+        "consent_aria": "Согласие на сбор статистики посещений",
+        "consent_text": "Мы хотим подключить Яндекс Метрику и Google Analytics, чтобы понимать, как посетители пользуются сайтом. Эти сервисы используют файлы cookie и получают технические данные о посещении: IP-адрес, сведения об устройстве и браузере, просмотренные страницы. Данные передаются в Россию (ООО «Яндекс») и США (Google LLC). Без вашего согласия счетчики не включаются.",
+        "consent_more": "Подробнее — в Политике конфиденциальности",
+        "consent_accept": "Принять",
+        "consent_decline": "Отклонить",
     }
 }
 
 STR["kk"] = dict(STR["ru"], **{
+    "privacy_link": "Құпиялылық саясаты",
+    "cookie_settings": "Cookie баптаулары",
+    "consent_aria": "Кіру статистикасын жинауға келісім",
+    "consent_text": "Келушілердің сайтты қалай пайдаланатынын түсіну үшін Яндекс Метрика мен Google Analytics сервистерін қосқымыз келеді. Бұл сервистер cookie файлдарын пайдаланады және кіру туралы техникалық деректерді алады: IP-мекенжай, құрылғы мен браузер туралы мәліметтер, қаралған беттер. Деректер Ресейге («Яндекс» ЖШҚ) және АҚШ-қа (Google LLC) беріледі. Сіздің келісіміңізсіз есептегіштер қосылмайды.",
+    "consent_more": "Толығырақ — Құпиялылық саясатында (орыс тілінде)",
+    "consent_accept": "Қабылдау",
+    "consent_decline": "Бас тарту",
     "skip": "Мазмұнға өту",
     "home_aria": "Wisepoint Advisory — басты бет",
     "menu": "Мәзірді ашу",
@@ -93,6 +107,13 @@ STR["kk"] = dict(STR["ru"], **{
 })
 
 STR["en"] = dict(STR["ru"], **{
+    "privacy_link": "Privacy policy",
+    "cookie_settings": "Cookie settings",
+    "consent_aria": "Consent to visit statistics",
+    "consent_text": "We would like to use Yandex Metrica and Google Analytics to understand how visitors use this site. These services set cookies and receive technical data about your visit: IP address, device and browser details, pages viewed. The data is transferred to Russia (Yandex LLC) and the United States (Google LLC). The counters stay off unless you agree.",
+    "consent_more": "Details in the Privacy policy (in Russian)",
+    "consent_accept": "Accept",
+    "consent_decline": "Decline",
     "skip": "Skip to content",
     "home_aria": "Wisepoint Advisory — home",
     "menu": "Open menu",
@@ -118,6 +139,13 @@ STR["en"] = dict(STR["ru"], **{
 })
 
 STR["zh"] = dict(STR["ru"], **{
+    "privacy_link": "隐私政策",
+    "cookie_settings": "Cookie 设置",
+    "consent_aria": "访问统计同意",
+    "consent_text": "我们希望启用 Yandex Metrica 和 Google Analytics，以了解访问者如何使用本网站。这些服务会使用 Cookie，并获取有关访问的技术数据：IP 地址、设备和浏览器信息、浏览的页面。数据将传输至俄罗斯（Yandex LLC）和美国（Google LLC）。未经您同意，统计代码不会启用。",
+    "consent_more": "详情请见隐私政策（俄文）",
+    "consent_accept": "接受",
+    "consent_decline": "拒绝",
     "skip": "跳至主要内容",
     "home_aria": "Wisepoint Advisory — 首页",
     "menu": "打开菜单",
@@ -300,6 +328,23 @@ def jsonld(page):
 
 # ---------- Общие части ----------
 
+def analytics_ids():
+    """Идентификаторы счетчиков для app.js; пусто, если аналитика выключена."""
+    a = CFG.get("analytics", {})
+    if not a.get("enabled"):
+        return {}
+    ids = {}
+    if a.get("google_tag_id"):
+        ids["gtag"] = a["google_tag_id"]
+    if a.get("metrika_id"):
+        ids["metrika"] = int(a["metrika_id"])
+    return ids
+
+
+PRIVACY_PATH = "/politika-konfidencialnosti/"
+HAS_PRIVACY = (SRC / "pages" / "ru" / "politika-konfidencialnosti.html").exists()
+
+
 def head(page):
     lang = page["lang"]
     path = page["path"]
@@ -353,18 +398,10 @@ def head(page):
         parts.append(f'<link rel="stylesheet" href="{url("/styles.css")}">')
     parts.append("<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>")
     parts.append(jsonld(page))
-    if a.get("ga4_id"):
-        gid = esc(a["ga4_id"])
-        parts.append(f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>')
-        parts.append("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
-                     f"gtag('js',new Date());gtag('config','{gid}');</script>")
-    if a.get("metrika_id"):
-        mid = esc(a["metrika_id"])
-        parts.append(
-            "<script>window.WP_METRIKA_ID=" + mid + ";(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};"
-            "m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})"
-            "(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');"
-            "ym(" + mid + ",'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});</script>")
+    ids = analytics_ids()
+    if ids:
+        # Сами счетчики загружает app.js и только после согласия посетителя.
+        parts.append("<script>window.WP_ANALYTICS=" + json.dumps(ids) + ";</script>")
     parts.append("</head>")
     return "\n".join(parts)
 
@@ -455,6 +492,24 @@ def footer(page):
         script = "<script>" + (SRC / "static" / "app.js").read_text("utf-8") + "</script>"
     else:
         script = f'<script src="{url("/app.js")}"></script>'
+    privacy_url = url(PRIVACY_PATH)
+    legal_links = ""
+    banner = ""
+    consent_label = s['f_consent']
+    if HAS_PRIVACY:
+        legal_links = f'<a href="{privacy_url}">{s["privacy_link"]}</a>'
+        consent_label += f' <a href="{privacy_url}" target="_blank" rel="noopener">{s["privacy_link"]}</a>'
+    if analytics_ids() and HAS_PRIVACY:
+        legal_links += f'<button class="link-button" type="button" data-consent-open>{s["cookie_settings"]}</button>'
+        banner = f"""
+  <div class="consent-banner" id="consent-banner" role="region" aria-label="{s['consent_aria']}" hidden>
+    <p>{s['consent_text']} <a href="{privacy_url}">{s['consent_more']}</a>.</p>
+    <div class="consent-actions">
+      <button class="button button-primary" type="button" data-consent="granted">{s['consent_accept']}</button>
+      <button class="button button-ghost" type="button" data-consent="denied">{s['consent_decline']}</button>
+    </div>
+  </div>
+"""
     return f"""
   <footer class="site-footer">
     <div class="shell footer-grid">
@@ -464,7 +519,7 @@ def footer(page):
       </div>
       <div class="footer-links"><b>{s['footer_services']}</b>{services}</div>
       <div class="footer-links"><b>{s['footer_company']}</b>{company}{social}</div>
-      <div class="footer-meta"><a href="tel:{CFG['phone_e164']}">{CFG['phone_display']}</a><a href="mailto:{CFG['email']}">{CFG['email']}</a><span>{s.get('address', CFG['address_display'])}</span><span>© <span id="year"></span> {s.get('legal', CFG['legal_name'])}</span></div>
+      <div class="footer-meta"><a href="tel:{CFG['phone_e164']}">{CFG['phone_display']}</a><a href="mailto:{CFG['email']}">{CFG['email']}</a><span>{s.get('address', CFG['address_display'])}</span><span>© <span id="year"></span> {s.get('legal', CFG['legal_name'])}</span>{legal_links}</div>
     </div>
   </footer>
 
@@ -479,12 +534,12 @@ def footer(page):
       <label>{s['f_company']}<span>*</span><input id="client-company" name="company" type="text" autocomplete="organization" required></label>
       <label>{s['f_phone']}<span>*</span><input id="client-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 ___ ___ __ __" required></label>
       <label>{s['f_message']}<textarea id="client-message" name="message" rows="3"></textarea></label>
-      <label class="consent"><input type="checkbox" required><span>{s['f_consent']}</span></label>
+      <label class="consent"><input type="checkbox" required><span>{consent_label}</span></label>
       <button class="button button-primary" type="submit">{s['f_submit']}</button>
       <a class="form-email" href="mailto:{CFG['email']}">{s['f_email']}</a>
     </form>
   </dialog>
-
+{banner}
   {script}
 </body>
 </html>
@@ -561,7 +616,7 @@ def inner_main(page):
         </article>{aside}
       </div>
     </section>{related}
-{contact_section(page)}
+{contact_section(page) if page.get("contact", True) else ""}
   </main>
 """
 
