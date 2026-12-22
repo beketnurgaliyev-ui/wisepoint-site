@@ -28,7 +28,7 @@
     });
   }
 
-  /* --- Аналитика: счетчики загружаются только после согласия посетителя --- */
+  /* --- Аналитика: счетчики загружаются, если посетитель не отключил статистику --- */
   var analytics = window.WP_ANALYTICS || null;
   var CONSENT_KEY = "wp_analytics_consent";
   var analyticsLoaded = false;
@@ -80,30 +80,45 @@
     });
   }
 
+  /* Статистика включена по умолчанию; посетитель может отключить ее в уведомлении
+     или в «Настройках cookie». Значения в хранилище: "ack", "granted", "denied". */
+  if (analytics) {
+    if (readConsent() !== "denied") loadAnalytics();
+  }
   if (analytics && banner) {
-    var consent = readConsent();
-    if (consent === "granted") loadAnalytics();
-    else if (consent !== "denied") banner.hidden = false;
+    var syncButtons = function () {
+      var off = readConsent() === "denied";
+      banner.querySelector('[data-consent="denied"]').hidden = off;
+      banner.querySelector('[data-consent="granted"]').hidden = !off;
+    };
+    syncButtons();
+    if (!readConsent()) banner.hidden = false;
 
     banner.querySelectorAll("[data-consent]").forEach(function (button) {
       button.addEventListener("click", function () {
         var choice = button.getAttribute("data-consent");
-        var wasLoaded = analyticsLoaded;
-        saveConsent(choice);
+        var wasOff = readConsent() === "denied";
         banner.hidden = true;
-        if (choice === "granted") {
+        if (choice === "ack") {
+          /* «Понятно» только закрывает уведомление и не меняет сделанный выбор */
+          if (!wasOff) saveConsent("ack");
+        } else if (choice === "granted") {
+          saveConsent("granted");
           loadAnalytics();
         } else {
+          saveConsent("denied");
           clearAnalyticsCookies();
           /* счетчики уже работали на этой странице — перезагрузка их выключит */
-          if (wasLoaded) window.location.reload();
+          if (analyticsLoaded) window.location.reload();
         }
+        syncButtons();
       });
     });
     document.querySelectorAll("[data-consent-open]").forEach(function (button) {
       button.addEventListener("click", function () {
+        syncButtons();
         banner.hidden = false;
-        var first = banner.querySelector("[data-consent]");
+        var first = banner.querySelector("[data-consent]:not([hidden])");
         if (first) first.focus();
       });
     });

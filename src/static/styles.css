@@ -467,7 +467,7 @@ h1.eyebrow, .lang-kk h1.eyebrow, .lang-en h1.eyebrow, .lang-zh h1.eyebrow { max-
 
 /* --- Согласие на аналитику --- */
 .consent-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 150; display: flex; align-items: center; gap: 24px; width: min(calc(100% - 32px), 980px); margin-inline: auto; padding: 20px 24px; color: var(--ink); background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); }
-.consent-banner[hidden] { display: none; }
+.consent-banner[hidden], .consent-actions .button[hidden] { display: none; }
 .consent-banner p { margin: 0; color: #385658; font-size: .82rem; line-height: 1.5; }
 .consent-banner p a { color: var(--ink); border-bottom: 1px solid var(--accent); }
 .consent-actions { display: flex; flex: 0 0 auto; gap: 14px; }

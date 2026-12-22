@@ -66,22 +66,24 @@ STR = {
         "aside_btn": "Оставить заявку",
         "privacy_link": "Политика конфиденциальности",
         "cookie_settings": "Настройки cookie",
-        "consent_aria": "Согласие на сбор статистики посещений",
-        "consent_text": "Мы хотим подключить Яндекс Метрику и Google Analytics, чтобы понимать, как посетители пользуются сайтом. Эти сервисы используют файлы cookie и получают технические данные о посещении: IP-адрес, сведения об устройстве и браузере, просмотренные страницы. Данные передаются в Россию (ООО «Яндекс») и США (Google LLC). Без вашего согласия счетчики не включаются.",
+        "consent_aria": "Статистика посещений",
+        "consent_text": "Сайт использует Яндекс Метрику и Google Analytics, чтобы мы понимали, как им пользуются посетители. Эти сервисы сохраняют файлы cookie и получают технические данные о посещении: IP-адрес, сведения об устройстве и браузере, просмотренные страницы. Данные передаются в Россию (ООО «Яндекс») и США (Google LLC). Статистику можно отключить.",
         "consent_more": "Подробнее — в Политике конфиденциальности",
-        "consent_accept": "Принять",
-        "consent_decline": "Отклонить",
+        "consent_accept": "Понятно",
+        "consent_decline": "Отключить статистику",
+        "consent_enable": "Включить статистику",
     }
 }
 
 STR["kk"] = dict(STR["ru"], **{
     "privacy_link": "Құпиялылық саясаты",
     "cookie_settings": "Cookie баптаулары",
-    "consent_aria": "Кіру статистикасын жинауға келісім",
-    "consent_text": "Келушілердің сайтты қалай пайдаланатынын түсіну үшін Яндекс Метрика мен Google Analytics сервистерін қосқымыз келеді. Бұл сервистер cookie файлдарын пайдаланады және кіру туралы техникалық деректерді алады: IP-мекенжай, құрылғы мен браузер туралы мәліметтер, қаралған беттер. Деректер Ресейге («Яндекс» ЖШҚ) және АҚШ-қа (Google LLC) беріледі. Сіздің келісіміңізсіз есептегіштер қосылмайды.",
+    "consent_aria": "Кіру статистикасы",
+    "consent_text": "Сайт келушілердің оны қалай пайдаланатынын түсіну үшін Яндекс Метрика мен Google Analytics сервистерін қолданады. Бұл сервистер cookie файлдарын сақтайды және кіру туралы техникалық деректерді алады: IP-мекенжай, құрылғы мен браузер туралы мәліметтер, қаралған беттер. Деректер Ресейге («Яндекс» ЖШҚ) және АҚШ-қа (Google LLC) беріледі. Статистиканы өшіруге болады.",
     "consent_more": "Толығырақ — Құпиялылық саясатында (орыс тілінде)",
-    "consent_accept": "Қабылдау",
-    "consent_decline": "Бас тарту",
+    "consent_accept": "Түсінікті",
+    "consent_decline": "Статистиканы өшіру",
+    "consent_enable": "Статистиканы қосу",
     "skip": "Мазмұнға өту",
     "home_aria": "Wisepoint Advisory — басты бет",
     "menu": "Мәзірді ашу",
@@ -109,11 +111,12 @@ STR["kk"] = dict(STR["ru"], **{
 STR["en"] = dict(STR["ru"], **{
     "privacy_link": "Privacy policy",
     "cookie_settings": "Cookie settings",
-    "consent_aria": "Consent to visit statistics",
-    "consent_text": "We would like to use Yandex Metrica and Google Analytics to understand how visitors use this site. These services set cookies and receive technical data about your visit: IP address, device and browser details, pages viewed. The data is transferred to Russia (Yandex LLC) and the United States (Google LLC). The counters stay off unless you agree.",
+    "consent_aria": "Visit statistics",
+    "consent_text": "This site uses Yandex Metrica and Google Analytics so we can understand how visitors use it. These services set cookies and receive technical data about your visit: IP address, device and browser details, pages viewed. The data is transferred to Russia (Yandex LLC) and the United States (Google LLC). You can turn the statistics off.",
     "consent_more": "Details in the Privacy policy (in Russian)",
-    "consent_accept": "Accept",
-    "consent_decline": "Decline",
+    "consent_accept": "OK",
+    "consent_decline": "Turn off statistics",
+    "consent_enable": "Turn statistics on",
     "skip": "Skip to content",
     "home_aria": "Wisepoint Advisory — home",
     "menu": "Open menu",
@@ -141,11 +144,12 @@ STR["en"] = dict(STR["ru"], **{
 STR["zh"] = dict(STR["ru"], **{
     "privacy_link": "隐私政策",
     "cookie_settings": "Cookie 设置",
-    "consent_aria": "访问统计同意",
-    "consent_text": "我们希望启用 Yandex Metrica 和 Google Analytics，以了解访问者如何使用本网站。这些服务会使用 Cookie，并获取有关访问的技术数据：IP 地址、设备和浏览器信息、浏览的页面。数据将传输至俄罗斯（Yandex LLC）和美国（Google LLC）。未经您同意，统计代码不会启用。",
+    "consent_aria": "访问统计",
+    "consent_text": "本网站使用 Yandex Metrica 和 Google Analytics，以便我们了解访问者如何使用网站。这些服务会保存 Cookie，并获取有关访问的技术数据：IP 地址、设备和浏览器信息、浏览的页面。数据将传输至俄罗斯（Yandex LLC）和美国（Google LLC）。您可以关闭统计。",
     "consent_more": "详情请见隐私政策（俄文）",
-    "consent_accept": "接受",
-    "consent_decline": "拒绝",
+    "consent_accept": "知道了",
+    "consent_decline": "关闭统计",
+    "consent_enable": "开启统计",
     "skip": "跳至主要内容",
     "home_aria": "Wisepoint Advisory — 首页",
     "menu": "打开菜单",
@@ -400,7 +404,7 @@ def head(page):
     parts.append(jsonld(page))
     ids = analytics_ids()
     if ids:
-        # Сами счетчики загружает app.js и только после согласия посетителя.
+        # Сами счетчики загружает app.js, если посетитель не отключил статистику.
         parts.append("<script>window.WP_ANALYTICS=" + json.dumps(ids) + ";</script>")
     parts.append("</head>")
     return "\n".join(parts)
@@ -505,8 +509,9 @@ def footer(page):
   <div class="consent-banner" id="consent-banner" role="region" aria-label="{s['consent_aria']}" hidden>
     <p>{s['consent_text']} <a href="{privacy_url}">{s['consent_more']}</a>.</p>
     <div class="consent-actions">
-      <button class="button button-primary" type="button" data-consent="granted">{s['consent_accept']}</button>
+      <button class="button button-primary" type="button" data-consent="ack">{s['consent_accept']}</button>
       <button class="button button-ghost" type="button" data-consent="denied">{s['consent_decline']}</button>
+      <button class="button button-ghost" type="button" data-consent="granted" hidden>{s['consent_enable']}</button>
     </div>
   </div>
 """
