@@ -80,7 +80,7 @@ STR["kk"] = dict(STR["ru"], **{
     "cookie_settings": "Cookie баптаулары",
     "consent_aria": "Кіру статистикасы",
     "consent_text": "Сайт келушілердің оны қалай пайдаланатынын түсіну үшін Яндекс Метрика мен Google Analytics сервистерін қолданады. Бұл сервистер cookie файлдарын сақтайды және кіру туралы техникалық деректерді алады: IP-мекенжай, құрылғы мен браузер туралы мәліметтер, қаралған беттер. Деректер Ресейге («Яндекс» ЖШҚ) және АҚШ-қа (Google LLC) беріледі. Статистиканы өшіруге болады.",
-    "consent_more": "Толығырақ — Құпиялылық саясатында (орыс тілінде)",
+    "consent_more": "Толығырақ — Құпиялылық саясатында",
     "consent_accept": "Түсінікті",
     "consent_decline": "Статистиканы өшіру",
     "consent_enable": "Статистиканы қосу",
@@ -113,7 +113,7 @@ STR["en"] = dict(STR["ru"], **{
     "cookie_settings": "Cookie settings",
     "consent_aria": "Visit statistics",
     "consent_text": "This site uses Yandex Metrica and Google Analytics so we can understand how visitors use it. These services set cookies and receive technical data about your visit: IP address, device and browser details, pages viewed. The data is transferred to Russia (Yandex LLC) and the United States (Google LLC). You can turn the statistics off.",
-    "consent_more": "Details in the Privacy policy (in Russian)",
+    "consent_more": "Details in the Privacy policy",
     "consent_accept": "OK",
     "consent_decline": "Turn off statistics",
     "consent_enable": "Turn statistics on",
@@ -146,7 +146,7 @@ STR["zh"] = dict(STR["ru"], **{
     "cookie_settings": "Cookie 设置",
     "consent_aria": "访问统计",
     "consent_text": "本网站使用 Yandex Metrica 和 Google Analytics，以便我们了解访问者如何使用网站。这些服务会保存 Cookie，并获取有关访问的技术数据：IP 地址、设备和浏览器信息、浏览的页面。数据将传输至俄罗斯（Yandex LLC）和美国（Google LLC）。您可以关闭统计。",
-    "consent_more": "详情请见隐私政策（俄文）",
+    "consent_more": "详情请见隐私政策（英文）",
     "consent_accept": "知道了",
     "consent_decline": "关闭统计",
     "consent_enable": "开启统计",
@@ -315,7 +315,7 @@ def jsonld(page):
 
     crumbs = page.get("breadcrumbs")
     if crumbs:
-        items = [{"@type": "ListItem", "position": 1, "name": STR[page["lang"]]["home_crumb"], "item": f"{SITE}/"}]
+        items = [{"@type": "ListItem", "position": 1, "name": STR[page["lang"]]["home_crumb"], "item": absolute(CFG["lang_home"][page["lang"]])}]
         for i, (name, cpath) in enumerate(crumbs, start=2):
             items.append({"@type": "ListItem", "position": i, "name": name, "item": absolute(cpath)})
         graph.append({"@type": "BreadcrumbList", "@id": f"{page_url}#breadcrumbs", "itemListElement": items})
@@ -353,6 +353,20 @@ def analytics_ids():
 
 PRIVACY_PATH = "/politika-konfidencialnosti/"
 HAS_PRIVACY = (SRC / "pages" / "ru" / "politika-konfidencialnosti.html").exists()
+# Переводы политики: (файл-источник, адрес). Китайская версия сайта ссылается на английский текст.
+PRIVACY_TRANSLATIONS = {
+    "kk": ("kk/qupiyalylyq-sayasaty.html", "/kk/qupiyalylyq-sayasaty/"),
+    "en": ("en/privacy-policy.html", "/en/privacy-policy/"),
+    "zh": ("en/privacy-policy.html", "/en/privacy-policy/"),
+}
+
+
+def privacy_path(lang):
+    """Адрес политики на языке страницы; если перевода нет — русский текст."""
+    source, path = PRIVACY_TRANSLATIONS.get(lang, ("", PRIVACY_PATH))
+    if source and (SRC / "pages" / source).exists():
+        return path
+    return PRIVACY_PATH
 
 
 def head(page):
@@ -502,7 +516,7 @@ def footer(page):
         script = "<script>" + (SRC / "static" / "app.js").read_text("utf-8") + "</script>"
     else:
         script = f'<script src="{url("/app.js")}?v={asset_version("app.js")}"></script>'
-    privacy_url = url(PRIVACY_PATH)
+    privacy_url = url(privacy_path(lang))
     legal_links = ""
     banner = ""
     consent_label = s['f_consent']
