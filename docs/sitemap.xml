@@ -9,12 +9,26 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wisepoint.kz/zh/"/>
   </url>
   <url>
+    <loc>https://wisepoint.kz/en/privacy-policy/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://wisepoint.kz/politika-konfidencialnosti/"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://wisepoint.kz/kk/qupiyalylyq-sayasaty/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wisepoint.kz/en/privacy-policy/"/>
+  </url>
+  <url>
     <loc>https://wisepoint.kz/kk/</loc>
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://wisepoint.kz/"/>
     <xhtml:link rel="alternate" hreflang="kk" href="https://wisepoint.kz/kk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://wisepoint.kz/en/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://wisepoint.kz/zh/"/>
+  </url>
+  <url>
+    <loc>https://wisepoint.kz/kk/qupiyalylyq-sayasaty/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://wisepoint.kz/politika-konfidencialnosti/"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://wisepoint.kz/kk/qupiyalylyq-sayasaty/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wisepoint.kz/en/privacy-policy/"/>
   </url>
   <url>
     <loc>https://wisepoint.kz/blog/platezhnyj-kalendar/</loc>
@@ -87,6 +101,9 @@
   <url>
     <loc>https://wisepoint.kz/politika-konfidencialnosti/</loc>
     <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://wisepoint.kz/politika-konfidencialnosti/"/>
+    <xhtml:link rel="alternate" hreflang="kk" href="https://wisepoint.kz/kk/qupiyalylyq-sayasaty/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://wisepoint.kz/en/privacy-policy/"/>
   </url>
   <url>
     <loc>https://wisepoint.kz/uslugi/byudzhetirovanie/</loc>
