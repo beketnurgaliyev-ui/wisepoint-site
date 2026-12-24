@@ -104,7 +104,7 @@ STR["kk"] = dict(STR["ru"], **{
     "topic_default": "Қаржылық диагностика",
     "home_crumb": "Басты бет",
     "address": "Алматы қ., Кенесары хан көшесі, 83/6, 7-кеңсе",
-    "legal": "«Wisepoint Advisory» ЖШС",
+    "legal": "Wisepoint Advisory ИП",
     "org_desc": "Алматыдағы консалтингтік компания: Қазақстандағы өсіп келе жатқан және халықаралық компанияларға арналған басқарушылық есеп, бюджеттеу, қаржылық модельдеу және аутсорсингтегі қаржы директоры.",
 })
 
@@ -137,7 +137,7 @@ STR["en"] = dict(STR["ru"], **{
     "topic_default": "Finance requirements discussion",
     "home_crumb": "Home",
     "address": "83/6 Kenesary Khan St., Office 7, Almaty, Kazakhstan",
-    "legal": "Wisepoint Advisory LLP",
+    "legal": "Wisepoint Advisory, individual entrepreneur",
     "org_desc": "Almaty-based advisory firm: management reporting, budgeting, financial modelling and outsourced CFO services for growing and international companies in Kazakhstan.",
 })
 
@@ -170,7 +170,7 @@ STR["zh"] = dict(STR["ru"], **{
     "topic_default": "财务需求沟通",
     "home_crumb": "首页",
     "address": "哈萨克斯坦阿拉木图市Kenesary Khan街83/6号，7号办公室",
-    "legal": "Wisepoint Advisory有限责任合伙企业",
+    "legal": "Wisepoint Advisory（个体企业家）",
     "org_desc": "位于阿拉木图的咨询公司：为在哈萨克斯坦的成长型企业和国际企业提供管理报告、预算、财务建模和外包财务总监服务。",
 })
 
